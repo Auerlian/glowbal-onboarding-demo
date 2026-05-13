@@ -1,0 +1,553 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Glowbal Onboarding Options</title>
+  <style>
+    :root {
+      --bg: #07111f;
+      --panel: rgba(12, 22, 39, 0.82);
+      --panel-2: rgba(17, 29, 50, 0.92);
+      --line: rgba(255,255,255,0.09);
+      --text: #eef4ff;
+      --muted: #99a8c7;
+      --accent: #6ee7c8;
+      --accent-2: #5da8ff;
+      --accent-3: #a78bfa;
+      --warning: #ffd166;
+      --shadow: 0 20px 60px rgba(0,0,0,0.35);
+      --radius: 24px;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at top, rgba(93,168,255,0.18), transparent 30%),
+        radial-gradient(circle at 80% 10%, rgba(167,139,250,0.16), transparent 24%),
+        linear-gradient(180deg, #08111d 0%, #050b14 100%);
+      min-height: 100vh;
+      padding: 32px;
+    }
+
+    h1, h2, h3, p { margin: 0; }
+    .page {
+      max-width: 1440px;
+      margin: 0 auto;
+      display: grid;
+      gap: 18px;
+    }
+    .hero {
+      padding: 24px 26px;
+      border: 1px solid var(--line);
+      border-radius: 28px;
+      background: linear-gradient(180deg, rgba(14,23,39,0.92), rgba(8,15,28,0.9));
+      box-shadow: var(--shadow);
+    }
+    .hero p { color: var(--muted); margin-top: 10px; max-width: 860px; line-height: 1.5; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+      gap: 18px;
+    }
+    .option {
+      position: relative;
+      overflow: hidden;
+      min-height: 680px;
+      border-radius: var(--radius);
+      border: 1px solid var(--line);
+      background: linear-gradient(180deg, rgba(16,29,51,0.9), rgba(8,16,29,0.95));
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+    }
+    .option header {
+      padding: 20px 22px 16px;
+      border-bottom: 1px solid var(--line);
+      background: linear-gradient(180deg, rgba(255,255,255,0.02), transparent);
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 10px;
+    }
+    .option h2 { font-size: 21px; }
+    .option .sub {
+      margin-top: 8px;
+      color: var(--muted);
+      line-height: 1.45;
+      font-size: 14px;
+    }
+    .body {
+      padding: 20px 22px 22px;
+      display: grid;
+      gap: 18px;
+      flex: 1;
+    }
+    .screen {
+      display: grid;
+      gap: 16px;
+      padding: 16px;
+      border-radius: 20px;
+      background: rgba(255,255,255,0.025);
+      border: 1px solid rgba(255,255,255,0.05);
+    }
+    .topline {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+    }
+    .brand .logo {
+      width: 12px;
+      height: 12px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      box-shadow: 0 0 18px rgba(110,231,200,0.65);
+    }
+    .step {
+      font-size: 12px;
+      color: var(--muted);
+      padding: 6px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+    .headline { font-size: 28px; line-height: 1.15; max-width: 14ch; }
+    .support { color: var(--muted); line-height: 1.45; font-size: 14px; max-width: 46ch; }
+    .progress {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px;
+    }
+    .progress span {
+      height: 8px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.09);
+      overflow: hidden;
+      position: relative;
+    }
+    .progress .on { background: linear-gradient(90deg, var(--accent), var(--accent-2)); }
+    .options {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .pill, .card, .mini {
+      border: 1px solid rgba(255,255,255,0.09);
+      color: var(--text);
+    }
+    .pill {
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: rgba(255,255,255,0.03);
+      font-size: 14px;
+      min-width: 120px;
+      text-align: center;
+    }
+    .pill.active {
+      background: linear-gradient(180deg, rgba(110,231,200,0.15), rgba(93,168,255,0.12));
+      border-color: rgba(110,231,200,0.38);
+      box-shadow: 0 0 0 1px rgba(110,231,200,0.15) inset;
+    }
+    .split {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 16px;
+      align-items: start;
+    }
+    .globeBox {
+      border-radius: 22px;
+      min-height: 280px;
+      display: grid;
+      place-items: center;
+      background:
+        radial-gradient(circle at 50% 50%, rgba(93,168,255,0.16), transparent 50%),
+        rgba(255,255,255,0.02);
+      border: 1px solid rgba(255,255,255,0.06);
+      position: relative;
+      overflow: hidden;
+    }
+    .globe {
+      width: 220px;
+      height: 220px;
+      border-radius: 50%;
+      position: relative;
+      background:
+        radial-gradient(circle at 30% 30%, rgba(255,255,255,0.18), transparent 20%),
+        radial-gradient(circle at 40% 40%, rgba(93,168,255,0.20), transparent 58%),
+        linear-gradient(180deg, #123258 0%, #0b1d35 100%);
+      border: 1px solid rgba(255,255,255,0.12);
+      box-shadow: inset -18px -20px 40px rgba(0,0,0,0.35), 0 20px 40px rgba(0,0,0,0.35);
+      overflow: hidden;
+    }
+    .globe::before, .globe::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+    }
+    .globe::before {
+      background:
+        linear-gradient(90deg, transparent 0 15%, rgba(255,255,255,0.05) 15% 16%, transparent 16% 33%, rgba(255,255,255,0.05) 33% 34%, transparent 34% 50%, rgba(255,255,255,0.05) 50% 51%, transparent 51% 67%, rgba(255,255,255,0.05) 67% 68%, transparent 68% 100%),
+        linear-gradient(180deg, transparent 0 22%, rgba(255,255,255,0.05) 22% 23%, transparent 23% 42%, rgba(255,255,255,0.05) 42% 43%, transparent 43% 62%, rgba(255,255,255,0.05) 62% 63%, transparent 63% 82%, rgba(255,255,255,0.05) 82% 83%, transparent 83% 100%);
+      opacity: .9;
+    }
+    .continent {
+      position: absolute;
+      border-radius: 40% 55% 50% 45%;
+      background: rgba(255,255,255,0.10);
+      transition: 220ms ease;
+      border: 1px solid rgba(255,255,255,0.05);
+    }
+    .continent.active { box-shadow: 0 0 24px currentColor; }
+    .na { width: 68px; height: 44px; left: 38px; top: 42px; transform: rotate(-18deg); }
+    .sa { width: 34px; height: 74px; left: 74px; top: 90px; transform: rotate(8deg); }
+    .eu { width: 36px; height: 28px; left: 118px; top: 46px; }
+    .af { width: 42px; height: 64px; left: 124px; top: 80px; }
+    .asia { width: 72px; height: 54px; left: 142px; top: 44px; border-radius: 45% 35% 50% 40%; }
+    .oce { width: 30px; height: 20px; left: 166px; top: 136px; }
+    .c1.active { color: #6ee7c8; background: rgba(110,231,200,0.85); }
+    .c2.active { color: #60a5fa; background: rgba(96,165,250,0.85); }
+    .c3.active { color: #a78bfa; background: rgba(167,139,250,0.85); }
+    .c4.active { color: #ffd166; background: rgba(255,209,102,0.88); }
+    .c5.active { color: #f472b6; background: rgba(244,114,182,0.82); }
+
+    .legend {
+      display: grid;
+      gap: 10px;
+    }
+    .legendRow {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      color: var(--muted);
+      font-size: 13px;
+      padding: 10px 12px;
+      border-radius: 14px;
+      background: rgba(255,255,255,0.03);
+    }
+    .legendRow strong { color: var(--text); font-size: 14px; }
+    .tinyDot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      display: inline-block;
+      margin-right: 8px;
+    }
+    .formGrid {
+      display: grid;
+      gap: 10px;
+    }
+    .card {
+      border-radius: 18px;
+      padding: 14px;
+      background: rgba(255,255,255,0.03);
+    }
+    .card strong { display: block; margin-bottom: 6px; }
+    .mini {
+      display: inline-flex;
+      padding: 8px 10px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.04);
+      font-size: 13px;
+      color: var(--muted);
+      margin-right: 8px;
+      margin-top: 8px;
+    }
+    .rightRail {
+      display: grid;
+      gap: 12px;
+    }
+    .preview {
+      border-radius: 18px;
+      padding: 16px;
+      background: linear-gradient(180deg, rgba(93,168,255,0.12), rgba(110,231,200,0.07));
+      border: 1px solid rgba(110,231,200,0.14);
+    }
+    .preview h3 { font-size: 16px; margin-bottom: 8px; }
+    .uni {
+      padding: 12px;
+      border-radius: 14px;
+      background: rgba(6,13,24,0.36);
+      border: 1px solid rgba(255,255,255,0.06);
+      margin-top: 8px;
+    }
+    .uni small { color: var(--muted); }
+    .centered {
+      text-align: center;
+      justify-items: center;
+    }
+    .stack {
+      display: grid;
+      gap: 12px;
+    }
+    .bigChoice {
+      padding: 18px;
+      border-radius: 20px;
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.08);
+      width: 100%;
+    }
+    .bigChoice.active {
+      background: linear-gradient(180deg, rgba(93,168,255,0.14), rgba(167,139,250,0.10));
+      border-color: rgba(93,168,255,0.32);
+    }
+    .footerNote {
+      margin-top: auto;
+      color: var(--muted);
+      font-size: 13px;
+      padding-top: 4px;
+    }
+    @media (max-width: 900px) {
+      body { padding: 16px; }
+      .split { grid-template-columns: 1fr; }
+      .headline { font-size: 24px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <section class="hero">
+      <h1>Glowbal onboarding explorations</h1>
+      <p>Five small directions for a cleaner, more branded onboarding page. They all reduce generic text, use clearer choices, and explore your idea of a globe that lights up as each step is completed.</p>
+    </section>
+
+    <section class="grid">
+      <article class="option">
+        <header>
+          <div class="eyebrow">Option 1 · Recommended</div>
+          <h2>Globe-led stepper</h2>
+          <p class="sub">A clean 5-step flow. Each completed question lights up a new region of the globe. Feels branded without getting busy.</p>
+        </header>
+        <div class="body">
+          <div class="screen">
+            <div class="topline">
+              <div class="brand"><span class="logo"></span>Glowbal</div>
+              <div class="step">Step 3 of 5</div>
+            </div>
+            <div class="progress"><span class="on"></span><span class="on"></span><span class="on"></span><span></span><span></span></div>
+            <div class="split">
+              <div class="stack">
+                <h3 class="headline">What matters most in your next university?</h3>
+                <p class="support">Choose up to 2. Keep the copy short and the decision obvious.</p>
+                <div class="options">
+                  <div class="pill active">Affordable tuition</div>
+                  <div class="pill active">Big city life</div>
+                  <div class="pill">High rankings</div>
+                  <div class="pill">English taught</div>
+                  <div class="pill">Warm weather</div>
+                  <div class="pill">Student community</div>
+                </div>
+              </div>
+              <div class="globeBox">
+                <div class="globe">
+                  <div class="continent na c1 active"></div>
+                  <div class="continent sa c2 active"></div>
+                  <div class="continent eu c3 active"></div>
+                  <div class="continent af c4"></div>
+                  <div class="continent asia c5"></div>
+                  <div class="continent oce c2"></div>
+                </div>
+              </div>
+            </div>
+            <div class="legend">
+              <div class="legendRow"><div><span class="tinyDot" style="background:#6ee7c8"></span><strong>1</strong> Destination</div><span>North America lit</span></div>
+              <div class="legendRow"><div><span class="tinyDot" style="background:#60a5fa"></span><strong>2</strong> Subject</div><span>South America lit</span></div>
+              <div class="legendRow"><div><span class="tinyDot" style="background:#a78bfa"></span><strong>3</strong> Priorities</div><span>Europe lit</span></div>
+            </div>
+          </div>
+          <div class="footerNote">Best if you want the globe to become the signature onboarding visual.</div>
+        </div>
+      </article>
+
+      <article class="option">
+        <header>
+          <div class="eyebrow">Option 2</div>
+          <h2>Split-screen with live matches</h2>
+          <p class="sub">Left side asks one focused question. Right side previews universities immediately so onboarding feels useful, not abstract.</p>
+        </header>
+        <div class="body">
+          <div class="screen">
+            <div class="topline">
+              <div class="brand"><span class="logo"></span>Glowbal</div>
+              <div class="step">Your shortlist is taking shape</div>
+            </div>
+            <div class="split">
+              <div class="stack">
+                <h3 class="headline">Where do you want to study?</h3>
+                <p class="support">Make the first step concrete. No paragraph intro — just the question and clear options.</p>
+                <div class="options">
+                  <div class="pill active">United States</div>
+                  <div class="pill">Canada</div>
+                  <div class="pill">United Kingdom</div>
+                  <div class="pill">Australia</div>
+                  <div class="pill">Germany</div>
+                  <div class="pill">I’m open</div>
+                </div>
+                <div class="globeBox" style="min-height:220px">
+                  <div class="globe" style="width:180px;height:180px">
+                    <div class="continent na c1 active"></div>
+                    <div class="continent sa c2"></div>
+                    <div class="continent eu c3"></div>
+                    <div class="continent af c4"></div>
+                    <div class="continent asia c5"></div>
+                    <div class="continent oce c2"></div>
+                  </div>
+                </div>
+              </div>
+              <aside class="rightRail">
+                <div class="preview">
+                  <h3>Possible matches</h3>
+                  <p class="support">Live previews make the flow feel worth doing.</p>
+                  <div class="uni"><strong>University of British Columbia</strong><br><small>Strong academics · international student support</small></div>
+                  <div class="uni"><strong>University of Toronto</strong><br><small>Big city · wide subject range</small></div>
+                  <div class="uni"><strong>McGill University</strong><br><small>Global reputation · vibrant student life</small></div>
+                </div>
+              </aside>
+            </div>
+          </div>
+          <div class="footerNote">Best if conversion improves when users see payoff early.</div>
+        </div>
+      </article>
+
+      <article class="option">
+        <header>
+          <div class="eyebrow">Option 3</div>
+          <h2>Big choice cards, almost no text</h2>
+          <p class="sub">For sleepy users and mobile. Strip everything back. One strong question, 4–6 big answers, and a simple progress cue.</p>
+        </header>
+        <div class="body">
+          <div class="screen centered">
+            <div class="topline" style="width:100%">
+              <div class="brand"><span class="logo"></span>Glowbal</div>
+              <div class="step">2 / 5</div>
+            </div>
+            <div class="progress" style="width:100%"><span class="on"></span><span class="on"></span><span></span><span></span><span></span></div>
+            <div class="globeBox" style="width:100%; min-height:180px;">
+              <div class="globe" style="width:150px;height:150px">
+                <div class="continent na c1 active"></div>
+                <div class="continent sa c2 active"></div>
+                <div class="continent eu c3"></div>
+                <div class="continent af c4"></div>
+                <div class="continent asia c5"></div>
+                <div class="continent oce c2"></div>
+              </div>
+            </div>
+            <h3 class="headline" style="max-width:18ch">What do you want to study?</h3>
+            <div class="stack" style="width:100%">
+              <div class="bigChoice active"><strong>Computer Science</strong><div class="support">Tech, AI, software, systems</div></div>
+              <div class="bigChoice"><strong>Business</strong><div class="support">Management, finance, marketing</div></div>
+              <div class="bigChoice"><strong>Health & Medicine</strong><div class="support">Clinical and life sciences</div></div>
+              <div class="bigChoice"><strong>I’m not sure yet</strong><div class="support">We can help you explore</div></div>
+            </div>
+          </div>
+          <div class="footerNote">Best if you want something ultra-clear and mobile-friendly.</div>
+        </div>
+      </article>
+
+      <article class="option">
+        <header>
+          <div class="eyebrow">Option 4</div>
+          <h2>Story-led pathway</h2>
+          <p class="sub">Less like a form, more like a guided journey. Good if you want Glowbal to feel more aspirational and premium.</p>
+        </header>
+        <div class="body">
+          <div class="screen">
+            <div class="topline">
+              <div class="brand"><span class="logo"></span>Glowbal</div>
+              <div class="step">A better-fit university starts here</div>
+            </div>
+            <div class="split">
+              <div class="stack">
+                <h3 class="headline">Let’s map your path.</h3>
+                <p class="support">Instead of generic onboarding text, use short prompts that feel forward-looking.</p>
+                <div class="formGrid">
+                  <div class="card">
+                    <strong>1 · Where are you drawn to?</strong>
+                    <span class="mini">USA</span><span class="mini">UK</span><span class="mini">Canada</span><span class="mini">Open to ideas</span>
+                  </div>
+                  <div class="card">
+                    <strong>2 · What subject sparks you?</strong>
+                    <span class="mini">Engineering</span><span class="mini">Design</span><span class="mini">Business</span>
+                  </div>
+                  <div class="card" style="border-color:rgba(110,231,200,0.28); background:rgba(110,231,200,0.06)">
+                    <strong>3 · What matters most?</strong>
+                    <span class="mini">Budget</span><span class="mini">City life</span><span class="mini">Career outcomes</span>
+                  </div>
+                </div>
+              </div>
+              <div class="globeBox">
+                <div class="globe">
+                  <div class="continent na c1 active"></div>
+                  <div class="continent sa c2 active"></div>
+                  <div class="continent eu c3 active"></div>
+                  <div class="continent af c4 active"></div>
+                  <div class="continent asia c5"></div>
+                  <div class="continent oce c2"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="footerNote">Best if you want Glowbal to feel more editorial, guided, and emotionally strong.</div>
+        </div>
+      </article>
+
+      <article class="option">
+        <header>
+          <div class="eyebrow">Option 5</div>
+          <h2>Explorer-first onboarding</h2>
+          <p class="sub">Users start with the globe and filters immediately. The “onboarding” is embedded inside discovery instead of being a separate ceremony.</p>
+        </header>
+        <div class="body">
+          <div class="screen">
+            <div class="topline">
+              <div class="brand"><span class="logo"></span>Glowbal</div>
+              <div class="step">Explore first, refine as you go</div>
+            </div>
+            <div class="split">
+              <div class="globeBox" style="min-height:340px">
+                <div class="globe">
+                  <div class="continent na c1 active"></div>
+                  <div class="continent sa c2"></div>
+                  <div class="continent eu c3 active"></div>
+                  <div class="continent af c4"></div>
+                  <div class="continent asia c5 active"></div>
+                  <div class="continent oce c2"></div>
+                </div>
+              </div>
+              <div class="stack">
+                <h3 class="headline">Pick a region to begin.</h3>
+                <p class="support">Questions become lightweight filters in a side panel, not a big blocking page.</p>
+                <div class="card"><strong>Destination</strong> United Kingdom</div>
+                <div class="card"><strong>Subject</strong> Computer Science</div>
+                <div class="card"><strong>Priority</strong> Affordable tuition</div>
+                <div class="preview">
+                  <h3>3 good starting matches</h3>
+                  <div class="uni"><strong>University of Manchester</strong><br><small>Good CS reputation · strong city life</small></div>
+                  <div class="uni"><strong>University of Leeds</strong><br><small>Student-friendly · lower cost than London</small></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="footerNote">Best if you want onboarding to disappear into the product itself.</div>
+        </div>
+      </article>
+    </section>
+  </div>
+</body>
+</html>
