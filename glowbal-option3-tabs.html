@@ -1,0 +1,499 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Glowbal Option 3 Variants</title>
+  <style>
+    :root {
+      --bg: #fff9fb;
+      --bg-2: #fffdf7;
+      --panel: rgba(255,255,255,0.8);
+      --panel-strong: rgba(255,255,255,0.95);
+      --line: rgba(229, 144, 191, 0.18);
+      --text: #23324a;
+      --muted: #71819c;
+      --pink: #ff6fb0;
+      --pink-2: #ff9dc8;
+      --mint: #65e0c2;
+      --sky: #7cb8ff;
+      --peach: #ffcc93;
+      --lav: #b7a2ff;
+      --yellow: #ffe27a;
+      --shadow: 0 20px 50px rgba(175, 124, 160, 0.12);
+      --radius: 28px;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 10% 10%, rgba(255, 182, 214, 0.4), transparent 20%),
+        radial-gradient(circle at 90% 12%, rgba(123, 224, 205, 0.28), transparent 18%),
+        radial-gradient(circle at 80% 80%, rgba(124, 184, 255, 0.2), transparent 24%),
+        linear-gradient(180deg, var(--bg) 0%, var(--bg-2) 100%);
+      min-height: 100vh;
+      padding: 28px;
+    }
+    .wrap { max-width: 1320px; margin: 0 auto; }
+    .hero {
+      background: rgba(255,255,255,0.72);
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(255,255,255,0.7);
+      box-shadow: var(--shadow);
+      border-radius: 34px;
+      padding: 28px;
+      margin-bottom: 18px;
+    }
+    .kicker {
+      display: inline-flex;
+      gap: 8px;
+      align-items: center;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.75);
+      color: var(--pink);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+    h1 { margin: 14px 0 8px; font-size: 40px; line-height: 1.05; }
+    .hero p { margin: 0; max-width: 760px; color: var(--muted); line-height: 1.55; }
+
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+    .tab {
+      cursor: pointer;
+      padding: 12px 16px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.8);
+      background: rgba(255,255,255,0.72);
+      color: var(--muted);
+      font-weight: 600;
+      box-shadow: 0 6px 16px rgba(175, 124, 160, 0.08);
+      user-select: none;
+    }
+    .tab.active {
+      color: white;
+      background: linear-gradient(135deg, var(--pink), var(--lav));
+      border-color: transparent;
+    }
+
+    .panel {
+      display: none;
+      background: rgba(255,255,255,0.7);
+      backdrop-filter: blur(18px);
+      border: 1px solid rgba(255,255,255,0.7);
+      border-radius: 34px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+    .panel.active { display: block; }
+    .panelGrid {
+      display: grid;
+      grid-template-columns: 1.04fr 1.1fr;
+      min-height: 760px;
+    }
+    .meta {
+      padding: 30px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.64), rgba(255,255,255,0.4));
+      border-right: 1px solid rgba(229, 144, 191, 0.14);
+    }
+    .meta h2 { margin: 10px 0 10px; font-size: 28px; }
+    .meta p { color: var(--muted); line-height: 1.55; }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+    .chip {
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.85);
+      color: var(--text);
+      font-size: 13px;
+      border: 1px solid rgba(229, 144, 191, 0.14);
+    }
+    .notes {
+      margin-top: 22px;
+      display: grid;
+      gap: 10px;
+    }
+    .note {
+      padding: 14px 16px;
+      border-radius: 18px;
+      background: rgba(255,255,255,0.76);
+      border: 1px solid rgba(229, 144, 191, 0.12);
+      font-size: 14px;
+      line-height: 1.45;
+    }
+    .mock {
+      padding: 28px;
+      display: grid;
+      place-items: center;
+      background:
+        radial-gradient(circle at 20% 20%, rgba(255, 193, 220, 0.22), transparent 28%),
+        radial-gradient(circle at 80% 0%, rgba(101, 224, 194, 0.2), transparent 26%),
+        linear-gradient(180deg, rgba(255,255,255,0.52), rgba(255,255,255,0.26));
+    }
+
+    .screen {
+      width: 100%;
+      max-width: 660px;
+      min-height: 670px;
+      border-radius: 34px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.9), rgba(255,255,255,0.78));
+      border: 1px solid rgba(255,255,255,0.9);
+      box-shadow: 0 24px 70px rgba(175, 124, 160, 0.18);
+      padding: 22px;
+      display: grid;
+      gap: 18px;
+      position: relative;
+      overflow: hidden;
+    }
+    .screen::after {
+      content: "";
+      position: absolute;
+      inset: auto -80px -90px auto;
+      width: 240px;
+      height: 240px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255,111,176,0.14), transparent 60%);
+      pointer-events: none;
+    }
+    .top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; }
+    .logo {
+      width: 16px; height: 16px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--pink), var(--mint));
+      box-shadow: 0 0 0 6px rgba(255, 111, 176, 0.1);
+    }
+    .badge {
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.9);
+      color: var(--muted);
+      font-size: 12px;
+      border: 1px solid rgba(229, 144, 191, 0.14);
+    }
+    .globeWrap {
+      display: grid;
+      place-items: center;
+      min-height: 190px;
+      border-radius: 26px;
+      background: linear-gradient(180deg, rgba(255,244,249,0.9), rgba(240,252,249,0.82));
+      border: 1px solid rgba(229, 144, 191, 0.12);
+      position: relative;
+      overflow: hidden;
+    }
+    .globeWrap::before {
+      content: "";
+      position: absolute;
+      width: 320px; height: 320px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(124,184,255,0.12), transparent 60%);
+    }
+    .globe {
+      width: 150px; height: 150px; border-radius: 50%; position: relative;
+      background: linear-gradient(180deg, #9bd2ff 0%, #78b8ff 100%);
+      box-shadow: inset -14px -18px 28px rgba(64, 109, 163, 0.2), 0 16px 30px rgba(124, 184, 255, 0.22);
+      overflow: hidden;
+    }
+    .globe::before {
+      content: "";
+      position: absolute; inset: 0; border-radius: 50%;
+      background:
+        linear-gradient(90deg, transparent 0 18%, rgba(255,255,255,0.28) 18% 19%, transparent 19% 36%, rgba(255,255,255,0.28) 36% 37%, transparent 37% 54%, rgba(255,255,255,0.28) 54% 55%, transparent 55% 100%),
+        linear-gradient(180deg, transparent 0 24%, rgba(255,255,255,0.28) 24% 25%, transparent 25% 46%, rgba(255,255,255,0.28) 46% 47%, transparent 47% 68%, rgba(255,255,255,0.28) 68% 69%, transparent 69% 100%);
+      opacity: .45;
+    }
+    .cont {
+      position: absolute; background: rgba(255,255,255,0.72);
+      border-radius: 45% 55% 50% 45%;
+    }
+    .na{ width:46px; height:30px; left:24px; top:30px; transform:rotate(-18deg); }
+    .sa{ width:22px; height:48px; left:50px; top:66px; transform:rotate(9deg); }
+    .eu{ width:24px; height:18px; left:76px; top:36px; }
+    .af{ width:28px; height:42px; left:82px; top:58px; }
+    .asia{ width:48px; height:34px; left:96px; top:34px; }
+    .oce{ width:18px; height:12px; left:112px; top:96px; }
+    .glow1{ background:#65e0c2; box-shadow:0 0 22px rgba(101,224,194,0.55); }
+    .glow2{ background:#ffcc93; box-shadow:0 0 22px rgba(255,204,147,0.58); }
+    .glow3{ background:#ff9dc8; box-shadow:0 0 22px rgba(255,157,200,0.62); }
+    .glow4{ background:#ffe27a; box-shadow:0 0 22px rgba(255,226,122,0.58); }
+    .glow5{ background:#b7a2ff; box-shadow:0 0 22px rgba(183,162,255,0.58); }
+
+    .progress { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
+    .progress span {
+      height: 9px; border-radius: 999px; background: rgba(255, 202, 222, 0.5);
+    }
+    .progress .on { background: linear-gradient(90deg, var(--pink), var(--mint)); }
+    .eyebrow {
+      color: var(--pink);
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .06em;
+    }
+    .headline { font-size: 34px; line-height: 1.08; margin: 0; }
+    .sub { color: var(--muted); line-height: 1.5; margin-top: -8px; }
+    .choices { display: grid; gap: 12px; }
+    .choice {
+      padding: 16px 18px;
+      border-radius: 22px;
+      background: rgba(255,255,255,0.86);
+      border: 1px solid rgba(229, 144, 191, 0.16);
+      box-shadow: 0 8px 18px rgba(175, 124, 160, 0.06);
+    }
+    .choice.active {
+      background: linear-gradient(180deg, rgba(255,238,246,0.95), rgba(237,255,251,0.92));
+      border-color: rgba(101, 224, 194, 0.42);
+      box-shadow: 0 12px 24px rgba(101, 224, 194, 0.12);
+    }
+    .choice strong { display: block; font-size: 18px; }
+    .choice small { color: var(--muted); font-size: 14px; }
+    .footerRow { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: auto; }
+    .sparkles { color: var(--muted); font-size: 13px; }
+    .cta {
+      padding: 14px 18px; border-radius: 16px; border: none; color: white; cursor: default;
+      background: linear-gradient(135deg, var(--pink), var(--lav));
+      box-shadow: 0 14px 24px rgba(255,111,176,0.22);
+      font-weight: 700;
+    }
+
+    .v2 .globeWrap { min-height: 160px; }
+    .miniPills { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; margin-top: -2px; }
+    .miniPills span {
+      background: rgba(255,255,255,0.82); border: 1px solid rgba(229, 144, 191, 0.12);
+      padding: 8px 10px; border-radius: 999px; font-size: 12px; color: var(--muted);
+    }
+
+    .v3 .choices { grid-template-columns: 1fr 1fr; }
+    .v3 .choice { min-height: 118px; }
+
+    .v4 .headline { max-width: 10ch; }
+    .persona {
+      display: flex; gap: 10px; align-items: center; padding: 14px; border-radius: 22px;
+      background: linear-gradient(180deg, rgba(255,247,250,0.92), rgba(245,255,251,0.88));
+      border: 1px solid rgba(229, 144, 191, 0.12);
+    }
+    .avatar {
+      width: 44px; height: 44px; border-radius: 16px; display: grid; place-items: center;
+      background: linear-gradient(135deg, var(--yellow), var(--peach)); font-size: 22px;
+    }
+
+    .v5 .screen {
+      background: linear-gradient(180deg, rgba(255,255,255,0.94), rgba(255,250,244,0.84));
+    }
+    .ribbon {
+      align-self: start; display: inline-flex; gap: 8px; align-items: center;
+      padding: 10px 12px; border-radius: 999px; background: #fff; color: var(--pink);
+      border: 1px solid rgba(229, 144, 191, 0.12); font-size: 13px; font-weight: 700;
+    }
+
+    @media (max-width: 1100px) {
+      .panelGrid { grid-template-columns: 1fr; }
+      .meta { border-right: 0; border-bottom: 1px solid rgba(229, 144, 191, 0.14); }
+    }
+    @media (max-width: 720px) {
+      body { padding: 16px; }
+      h1 { font-size: 30px; }
+      .screen { min-height: auto; }
+      .headline { font-size: 28px; }
+      .v3 .choices { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <section class="hero">
+      <div class="kicker">Glowbal · Option 3 evolved</div>
+      <h1>Five brighter, friendlier takes on the big-choice onboarding screen</h1>
+      <p>All five keep the low-text, high-clarity structure from Option 3, but move it closer to the softer Glowbal brand direction: light background, playful color, glassy cards, and a more fun student-first feel.</p>
+    </section>
+
+    <div class="tabs">
+      <div class="tab active" data-tab="tab1">1. Candy Globe</div>
+      <div class="tab" data-tab="tab2">2. Airy Mobile</div>
+      <div class="tab" data-tab="tab3">3. Subject Tiles</div>
+      <div class="tab" data-tab="tab4">4. Buddy Guide</div>
+      <div class="tab" data-tab="tab5">5. Dreamy Premium</div>
+    </div>
+
+    <section class="panel active" id="tab1">
+      <div class="panelGrid">
+        <aside class="meta">
+          <div class="kicker">Variant 1</div>
+          <h2>Candy Globe</h2>
+          <p>This is the most direct translation of your favorite option: same big-card clarity, but with a softer pastel globe, brighter gradients, and a more obviously fun Glowbal vibe.</p>
+          <div class="chips"><span class="chip">Best balance</span><span class="chip">Light and playful</span><span class="chip">Strong brand cue</span></div>
+          <div class="notes">
+            <div class="note"><strong>Why it works:</strong> keeps cognitive load low while making the globe feel cheerful instead of corporate.</div>
+            <div class="note"><strong>Main idea:</strong> one strong question, four chunky answers, and a little celebratory globe progress moment.</div>
+          </div>
+        </aside>
+        <div class="mock">
+          <div class="screen">
+            <div class="top"><div class="brand"><span class="logo"></span>Glowbal</div><div class="badge">2 of 5</div></div>
+            <div class="progress"><span class="on"></span><span class="on"></span><span></span><span></span><span></span></div>
+            <div class="globeWrap"><div class="globe"><div class="cont na glow1"></div><div class="cont sa glow2"></div><div class="cont eu"></div><div class="cont af"></div><div class="cont asia"></div><div class="cont oce"></div></div></div>
+            <div class="eyebrow">Pick your path</div>
+            <h3 class="headline">What do you want to study?</h3>
+            <p class="sub">Choose the one that feels closest. You can refine later.</p>
+            <div class="choices">
+              <div class="choice active"><strong>Computer Science</strong><small>AI, software, systems, data</small></div>
+              <div class="choice"><strong>Business</strong><small>Management, finance, marketing</small></div>
+              <div class="choice"><strong>Health & Medicine</strong><small>Clinical, biomedical, life sciences</small></div>
+              <div class="choice"><strong>I’m not sure yet</strong><small>Show me broad options first</small></div>
+            </div>
+            <div class="footerRow"><div class="sparkles">Your world is opening up ✨</div><button class="cta">Continue</button></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel" id="tab2">
+      <div class="panelGrid">
+        <aside class="meta">
+          <div class="kicker">Variant 2</div>
+          <h2>Airy Mobile</h2>
+          <p>This one is even simpler and more breathable. It feels very app-friendly and morning-brain friendly: fewer visual decisions, more empty space, softer edges.</p>
+          <div class="chips"><span class="chip">Mobile-first</span><span class="chip">Very clean</span><span class="chip">Soft confidence</span></div>
+          <div class="notes">
+            <div class="note"><strong>Why it works:</strong> the whitespace makes everything feel more premium and less cramped.</div>
+            <div class="note"><strong>Risk:</strong> if you want stronger personality, this may feel a bit too restrained.</div>
+          </div>
+        </aside>
+        <div class="mock v2">
+          <div class="screen">
+            <div class="top"><div class="brand"><span class="logo"></span>Glowbal</div><div class="badge">Step 2</div></div>
+            <div class="globeWrap"><div class="globe"><div class="cont na glow1"></div><div class="cont sa glow3"></div><div class="cont eu"></div><div class="cont af"></div><div class="cont asia"></div><div class="cont oce"></div></div></div>
+            <div class="miniPills"><span>Destination set</span><span>Subject next</span><span>Under 30 sec</span></div>
+            <h3 class="headline">Which subject feels most like you?</h3>
+            <div class="choices">
+              <div class="choice active"><strong>Engineering & Tech</strong><small>Build things, solve things, ship things</small></div>
+              <div class="choice"><strong>Business & Economics</strong><small>Strategy, money, leadership</small></div>
+              <div class="choice"><strong>Creative & Design</strong><small>Brands, products, visual worlds</small></div>
+              <div class="choice"><strong>Still exploring</strong><small>Help me narrow it down</small></div>
+            </div>
+            <div class="footerRow"><div class="sparkles">Small choice, big clarity</div><button class="cta">Next</button></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel" id="tab3">
+      <div class="panelGrid">
+        <aside class="meta">
+          <div class="kicker">Variant 3</div>
+          <h2>Subject Tiles</h2>
+          <p>A more visual take. Instead of plain stacked cards, each answer feels like a mini tile with a distinct personality. This could make onboarding feel more alive and more memorable.</p>
+          <div class="chips"><span class="chip">Most visual</span><span class="chip">Youthful</span><span class="chip">More expressive</span></div>
+          <div class="notes">
+            <div class="note"><strong>Why it works:</strong> if Glowbal wants a stronger student-energy aesthetic, this feels more modern and less form-like.</div>
+            <div class="note"><strong>Risk:</strong> slightly busier than the others, so it needs disciplined spacing.</div>
+          </div>
+        </aside>
+        <div class="mock v3">
+          <div class="screen">
+            <div class="top"><div class="brand"><span class="logo"></span>Glowbal</div><div class="badge">2 / 5</div></div>
+            <div class="progress"><span class="on"></span><span class="on"></span><span></span><span></span><span></span></div>
+            <div class="globeWrap"><div class="globe"><div class="cont na glow1"></div><div class="cont sa glow2"></div><div class="cont eu glow3"></div><div class="cont af"></div><div class="cont asia"></div><div class="cont oce"></div></div></div>
+            <div class="eyebrow">Choose a lane</div>
+            <h3 class="headline">What do you want to study?</h3>
+            <div class="choices">
+              <div class="choice active"><strong>💻 Tech</strong><small>Code, AI, data, software</small></div>
+              <div class="choice"><strong>📈 Business</strong><small>Finance, startups, leadership</small></div>
+              <div class="choice"><strong>🧬 Health</strong><small>Medicine, nursing, bioscience</small></div>
+              <div class="choice"><strong>🎨 Creative</strong><small>Design, media, architecture</small></div>
+            </div>
+            <div class="footerRow"><div class="sparkles">You can always switch later</div><button class="cta">Continue</button></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel" id="tab4">
+      <div class="panelGrid">
+        <aside class="meta">
+          <div class="kicker">Variant 4</div>
+          <h2>Buddy Guide</h2>
+          <p>This adds a friendly guide layer without making it chatty. It could fit Glowbal well if you want the onboarding to feel more supportive and less like filling in a system.</p>
+          <div class="chips"><span class="chip">Friendliest</span><span class="chip">Supportive tone</span><span class="chip">Good for unsure users</span></div>
+          <div class="notes">
+            <div class="note"><strong>Why it works:</strong> makes the product feel like it’s helping a student make sense of things, not just collecting data.</div>
+            <div class="note"><strong>Risk:</strong> needs careful copy so it stays warm, not cheesy.</div>
+          </div>
+        </aside>
+        <div class="mock v4">
+          <div class="screen">
+            <div class="top"><div class="brand"><span class="logo"></span>Glowbal</div><div class="badge">Step 2 of 5</div></div>
+            <div class="persona"><div class="avatar">🌍</div><div><strong>Your shortlist buddy</strong><div class="sub" style="margin:2px 0 0">No pressure — pick the closest fit and we’ll refine from there.</div></div></div>
+            <div class="globeWrap"><div class="globe"><div class="cont na glow1"></div><div class="cont sa glow4"></div><div class="cont eu"></div><div class="cont af"></div><div class="cont asia"></div><div class="cont oce"></div></div></div>
+            <div class="eyebrow">Let’s narrow it down</div>
+            <h3 class="headline">What kind of subject are you leaning toward?</h3>
+            <div class="choices">
+              <div class="choice active"><strong>Something technical</strong><small>Computer science, engineering, data</small></div>
+              <div class="choice"><strong>Something commercial</strong><small>Business, finance, economics</small></div>
+              <div class="choice"><strong>Something people-focused</strong><small>Health, psychology, education</small></div>
+              <div class="choice"><strong>I want help exploring</strong><small>Show me broad matches first</small></div>
+            </div>
+            <div class="footerRow"><div class="sparkles">We’ll use this to shape your shortlist</div><button class="cta">Next step</button></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel" id="tab5">
+      <div class="panelGrid">
+        <aside class="meta">
+          <div class="kicker">Variant 5</div>
+          <h2>Dreamy Premium</h2>
+          <p>A slightly more elevated version: still light and fun, but with more “future abroad” aspiration. It feels polished, optimistic, and a bit more expensive.</p>
+          <div class="chips"><span class="chip">Most premium</span><span class="chip">Editorial feel</span><span class="chip">Soft aspiration</span></div>
+          <div class="notes">
+            <div class="note"><strong>Why it works:</strong> this is the best if Glowbal wants to feel like a beautiful guided experience, not just a startup tool.</div>
+            <div class="note"><strong>Risk:</strong> slightly less playful than Variant 1, so it depends where you want the brand to sit.</div>
+          </div>
+        </aside>
+        <div class="mock v5">
+          <div class="screen">
+            <div class="ribbon">✨ Your future abroad starts taking shape</div>
+            <div class="top"><div class="brand"><span class="logo"></span>Glowbal</div><div class="badge">Question 2</div></div>
+            <div class="globeWrap"><div class="globe"><div class="cont na glow1"></div><div class="cont sa glow2"></div><div class="cont eu glow5"></div><div class="cont af"></div><div class="cont asia"></div><div class="cont oce"></div></div></div>
+            <div class="eyebrow">Build your shortlist</div>
+            <h3 class="headline">What would you love to study?</h3>
+            <p class="sub">Start broad. We’ll turn this into better-fit universities in the next few steps.</p>
+            <div class="choices">
+              <div class="choice active"><strong>Computer Science</strong><small>Software, AI, systems, product thinking</small></div>
+              <div class="choice"><strong>Business</strong><small>Entrepreneurship, strategy, finance</small></div>
+              <div class="choice"><strong>Health & Medicine</strong><small>Patient care, biomedical, health science</small></div>
+              <div class="choice"><strong>Open-minded</strong><small>Show me routes I may not have considered</small></div>
+            </div>
+            <div class="footerRow"><div class="sparkles">You’re two steps into your global shortlist</div><button class="cta">Continue</button></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const tabs = document.querySelectorAll('.tab');
+    const panels = document.querySelectorAll('.panel');
+    tabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        tabs.forEach(t => t.classList.remove('active'));
+        panels.forEach(p => p.classList.remove('active'));
+        tab.classList.add('active');
+        document.getElementById(tab.dataset.tab).classList.add('active');
+      });
+    });
+  </script>
+</body>
+</html>
